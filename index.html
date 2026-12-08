@@ -52,6 +52,35 @@ h2{text-align:center;font-size:26px;margin:0}
 .p dt{font-weight:700;margin-top:10px}
 .p dd{margin:0}
 footer{text-align:center;color:var(--mute);font-size:14px;padding:12px 5vw 28px}
+.hero{position:relative;overflow:hidden;padding:72px 5vw 64px;background:radial-gradient(circle at 20% 0%,var(--hl),transparent 55%),var(--bg2)}
+.hero>*:not(.mand){position:relative;z-index:1}
+.mand{position:absolute;right:-110px;top:-90px;width:440px;color:var(--acc);opacity:.17;animation:spin 120s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h1::after{content:"";display:block;width:96px;height:4px;border-radius:4px;background:var(--acc);margin:14px auto 0}
+.ask{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 10px 30px rgba(120,60,20,.15)}
+.ask input{border:0;background:transparent}
+.ask input:focus{outline:none}
+.ask:focus-within{border-color:var(--acc)}
+.btn{transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.g{transition:transform .2s,box-shadow .2s;box-shadow:0 2px 0 var(--line)}
+.g:hover{transform:translateY(-5px);box-shadow:0 12px 24px rgba(120,60,20,.18)}
+.g .av{color:#fff;border:0;width:72px;height:72px;font-size:28px;box-shadow:0 0 0 4px var(--hl)}
+.g:nth-child(1) .av{background:#2F6F8F}.g:nth-child(2) .av{background:#B83A6B}.g:nth-child(3) .av{background:#3E7C3A}.g:nth-child(4) .av{background:#D9611E}.g:nth-child(5) .av{background:#7A1F1F}.g:nth-child(6) .av{background:#6A3D8F}
+.g[aria-pressed="true"]{background:var(--hl);border-color:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:1000px;margin:0 auto}
+.steps div{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+.steps div+div::before{content:"\203A";position:absolute;left:-12px;top:50%;transform:translateY(-50%);color:var(--acc);font-size:24px;font-weight:700}
+.steps b{display:block;color:var(--acc);font-size:19px}
+.steps span{color:var(--mute);font-size:15px}
+.p.r{border-left:6px solid var(--acc)}
+.p.l{border-left:6px solid var(--line)}
+.pill{background:var(--acc);color:var(--accink);font-weight:700;border:0;padding:2px 14px;border-radius:99px}
+.les{border-left:4px solid var(--acc);border-radius:0 6px 6px 0;font-size:18px}
+.pop{animation:pop .45s ease-out}
+@keyframes pop{from{opacity:.2;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.steps div+div::before{display:none}.mand{width:300px}}
+@media(prefers-reduced-motion:reduce){.mand,.pop{animation:none}.g,.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -60,7 +89,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:12px 5vw 28px}
 <nav aria-label="Main"><a href="#guides">Characters</a><a href="#answer">Answer</a><a href="#about">About</a><a class="btn" href="#q">Get started</a></nav>
 </header>
 <main id="top">
-<div class="hero">
+<div class="hero"><svg class="mand" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="130"/><circle cx="200" cy="200" r="36"/><ellipse cx="200" cy="105" rx="26" ry="70"/><ellipse cx="200" cy="105" rx="26" ry="70" transform="rotate(45 200 200)"/><ellipse cx="200" cy="105" rx="26" ry="70" transform="rotate(90 200 200)"/><ellipse cx="200" cy="105" rx="26" ry="70" transform="rotate(135 200 200)"/><ellipse cx="200" cy="105" rx="26" ry="70" transform="rotate(180 200 200)"/><ellipse cx="200" cy="105" rx="26" ry="70" transform="rotate(225 200 200)"/><ellipse cx="200" cy="105" rx="26" ry="70" transform="rotate(270 200 200)"/><ellipse cx="200" cy="105" rx="26" ry="70" transform="rotate(315 200 200)"/></g></svg>
 <h1>DharmaBot: Ramayanatun Shikvanara AI</h1>
 <p>Tuza dilemma sang. DharmaBot Ramayanatla yogya prasang ani shikvan sangel.</p>
 <div class="ask">
@@ -72,10 +101,11 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:12px 5vw 28px}
 
 <section id="guides">
 <h2>Meet the guides of the Ramayana</h2>
-<p class="sub">Pratyek patra ek mulya shikavto. Click karun pahा.</p>
+<p class="sub">Pratyek patra ek mulya shikavto. Click karun pah.</p>
 <div class="guides" id="gd"></div>
 </section>
 
+<section id="how"><h2>He kasa kam karte</h2><p class="sub">Dilemma pasun shikvan paryant 5 steps</p><div class="steps"><div><b>Dilemma</b><span>Tu prashna lihito</span></div><div><b>Clean</b><span>Faltu shabd jatat</span></div><div><b>Label</b><span>Model mulya olakhto</span></div><div><b>Story</b><span>Ramayana prasang milto</span></div><div><b>Shikvan</b><span>Tula answer milto</span></div></div></section>
 <section id="answer">
 <div class="panels">
 <div class="p l"><h3>Tuza dilemma</h3>
@@ -108,7 +138,7 @@ Greed:{who:"Kaikeyi",ic:"K",w:"paisa money jast lobh greed hav property share sc
 var SW=new Set("maza majha mi me kay karu kartoy ahe aahe the is a to my i what should do how mala tu tula ani va kasa kase ka ki".split(" "));
 var EX=["Maza mitra chuk kartoy, me kay karu?","Interview chi khup bhiti vatte","Result yet nahi, khup vaat pahtoy","Bhavasobat bhandan jhala, sorry mhanu ka?","Paisa jast milavnyacha shortcut ahe"];
 var $=function(i){return document.getElementById(i)};
-function show(k,q,kw,cf){var d=D[k];$("dq").textContent="Dilemma: "+q;$("ck").textContent="Clean words: "+(kw||"-");$("cat").textContent=k;$("cf").textContent=cf||"";$("st").textContent=d.who+": "+d.s;$("ls").textContent=d.l;
+function show(k,q,kw,cf){var d=D[k];var r=document.querySelector(".p.r");r.classList.remove("pop");void r.offsetWidth;r.classList.add("pop");$("dq").textContent="Dilemma: "+q;$("ck").textContent="Clean words: "+(kw||"-");$("cat").textContent=k;$("cf").textContent=cf||"";$("st").textContent=d.who+": "+d.s;$("ls").textContent=d.l;
  document.querySelectorAll(".g").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.k===k)})}
 function ask(q){q=q.trim();if(!q)return;
  var t=q.toLowerCase().replace(/[^a-z\s]/g," ").split(/\s+/).filter(function(x){return x&&!SW.has(x)});
