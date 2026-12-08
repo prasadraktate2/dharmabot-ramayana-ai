@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="mr">
+<html lang="mr" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -81,6 +81,29 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:12px 5vw 28px}
 @keyframes pop{from{opacity:.2;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(max-width:760px){.steps div+div::before{display:none}.mand{width:300px}}
 @media(prefers-reduced-motion:reduce){.mand,.pop{animation:none}.g,.btn{transition:none}}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero h1{animation:up .8s both}.hero p{animation:up .8s .15s both}.ask{animation:up .8s .3s both}.chips{animation:up .8s .45s both}
+#go{animation:pulse 2.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(192,86,31,.5)}60%{box-shadow:0 0 0 12px rgba(192,86,31,0)}}
+.hero>.sp{position:absolute;bottom:-12px;border-radius:50%;background:var(--acc);opacity:0;filter:blur(1px);z-index:0;animation:rise linear infinite}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}20%{opacity:.6}100%{opacity:0;transform:translateY(-460px)}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+.rv.in .g,.rv.in .steps div{animation:up .6s backwards}
+.g .av{animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.dots i{display:inline-block;width:11px;height:11px;margin-right:7px;border-radius:50%;background:var(--acc);animation:dot 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-8px);opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+html{background:#1F1510}
+body{background:radial-gradient(circle at 50% 100%,rgba(255,170,60,.28),transparent 60%) fixed}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle,#fff 0 1px,transparent 1.6px) 0 0/38px 38px,radial-gradient(circle,#ffd9a0 0 1px,transparent 1.6px) 19px 19px/57px 57px;opacity:.5;animation:twink 4s ease-in-out infinite alternate}
+@keyframes twink{from{opacity:.2}to{opacity:.7}}
+.hero{background:transparent}
+.hero::after{content:"";position:absolute;left:50%;bottom:-40px;width:520px;max-width:100%;height:220px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 100%,rgba(255,170,60,.6),transparent 70%);pointer-events:none;animation:flick 3s ease-in-out infinite alternate}
+@keyframes flick{from{opacity:.6}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){*::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -138,9 +161,10 @@ Greed:{who:"Kaikeyi",ic:"K",w:"paisa money jast lobh greed hav property share sc
 var SW=new Set("maza majha mi me kay karu kartoy ahe aahe the is a to my i what should do how mala tu tula ani va kasa kase ka ki".split(" "));
 var EX=["Maza mitra chuk kartoy, me kay karu?","Interview chi khup bhiti vatte","Result yet nahi, khup vaat pahtoy","Bhavasobat bhandan jhala, sorry mhanu ka?","Paisa jast milavnyacha shortcut ahe"];
 var $=function(i){return document.getElementById(i)};
-function show(k,q,kw,cf){var d=D[k];var r=document.querySelector(".p.r");r.classList.remove("pop");void r.offsetWidth;r.classList.add("pop");$("dq").textContent="Dilemma: "+q;$("ck").textContent="Clean words: "+(kw||"-");$("cat").textContent=k;$("cf").textContent=cf||"";$("st").textContent=d.who+": "+d.s;$("ls").textContent=d.l;
+function type(el,t){clearInterval(el._t);if(matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=t;return}var i=0;el.textContent="";el._t=setInterval(function(){el.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(el._t)},18)}
+function show(k,q,kw,cf){var d=D[k];var r=document.querySelector(".p.r");r.classList.remove("pop");void r.offsetWidth;r.classList.add("pop");$("dq").textContent="Dilemma: "+q;$("ck").textContent="Clean words: "+(kw||"-");$("cat").textContent=k;$("cf").textContent=cf||"";type($("st"),d.who+": "+d.s);type($("ls"),d.l);
  document.querySelectorAll(".g").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.k===k)})}
-function ask(q){q=q.trim();if(!q)return;
+function ask(q){q=q.trim();if(!q)return;if(!ask.t){clearInterval($("st")._t);clearInterval($("ls")._t);$("st").innerHTML='<span class="dots"><i></i><i></i><i></i></span>';$("ls").textContent="Vichar karto...";ask.t=1;$("answer").scrollIntoView({block:"nearest"});setTimeout(function(){ask(q)},800);return}ask.t=0;
  var t=q.toLowerCase().replace(/[^a-z\s]/g," ").split(/\s+/).filter(function(x){return x&&!SW.has(x)});
  var sc={},tot=0,best=null;
  for(var k in D){var set=D[k].w.split(" ");sc[k]=t.filter(function(x){return set.indexOf(x)>-1}).length;tot+=sc[k];if(!best||sc[k]>sc[best])best=k}
@@ -154,6 +178,11 @@ EX.forEach(function(x){var b=document.createElement("button");b.textContent=x;b.
 $("go").onclick=function(){ask($("q").value)};
 $("q").addEventListener("keydown",function(e){if(e.key==="Enter")ask($("q").value)});
 show("Loyalty","Maza mitra chuk kartoy, me kay karu?","mitra, chuk","confidence 100%");
+document.querySelectorAll("section").forEach(function(s){s.classList.add("rv")});
+document.querySelectorAll(".g,.steps div").forEach(function(g,i){g.style.animationDelay=(i%6)*0.1+"s"});
+document.querySelectorAll(".g .av").forEach(function(a,i){a.style.animationDelay=i*0.5+"s"});
+if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll(".rv").forEach(function(s){io.observe(s)})}else{document.querySelectorAll(".rv").forEach(function(s){s.classList.add("in")})}
+var hh=document.querySelector(".hero");for(var n=0;n<16;n++){var p=document.createElement("span");p.className="sp";p.style.left=(Math.random()*100)+"%";var z=4+Math.random()*8;p.style.width=p.style.height=z+"px";p.style.animationDuration=(6+Math.random()*8)+"s";p.style.animationDelay=(-Math.random()*10)+"s";hh.appendChild(p)}
 </script>
 </body>
 </html>
