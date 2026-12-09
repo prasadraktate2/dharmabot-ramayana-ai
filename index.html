@@ -104,16 +104,25 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .hero::after{content:"";position:absolute;left:50%;bottom:-40px;width:520px;max-width:100%;height:220px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 100%,rgba(255,170,60,.6),transparent 70%);pointer-events:none;animation:flick 3s ease-in-out infinite alternate}
 @keyframes flick{from{opacity:.6}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){*::after{animation:none!important}}
+.logo{font-size:36px}
+.logo i{width:44px;height:44px;font-size:22px;box-shadow:0 0 18px rgba(224,115,58,.6)}
+.lt{background:linear-gradient(90deg,#FFE2A0,#FFB347 55%,#E0733A);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 12px rgba(255,170,60,.55));letter-spacing:.5px}
+header{padding:18px 5vw}
+.hero h1{font-size:clamp(40px,8vw,68px);line-height:1.1;margin:0 0 14px}
+.hero h1 .nm{display:inline-block;font-weight:700;background:linear-gradient(100deg,#B8651F 20%,#FFE9B0 40%,#FFB347 50%,#FFE9B0 60%,#B8651F 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:sh 3.2s linear infinite;filter:drop-shadow(0 0 14px rgba(255,170,60,.35))}
+@keyframes sh{to{background-position:-250% 0}}
+.hero h1 .tag{display:block;margin-top:8px;font-size:clamp(16px,2.4vw,22px);font-weight:500;color:var(--mute);letter-spacing:.02em}
+.hero h1::after{width:140px;height:3px;border-radius:0;background:linear-gradient(90deg,transparent,#E0733A,transparent);margin:14px auto 0}
 </style>
 </head>
 <body>
 <header>
-<a class="logo" href="#top"><i aria-hidden="true">&#x0950;</i>DharmaBot</a>
+<a class="logo" href="#top"><i aria-hidden="true">&#x0950;</i><span class="lt">DharmaBot</span></a>
 <nav aria-label="Main"><a href="#guides">Characters</a><a href="#answer">Answer</a><a href="#about">About</a><a class="btn" href="#q">Get started</a></nav>
 </header>
 <main id="top">
 <div class="hero"><svg class="mand" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="130"/><circle cx="200" cy="200" r="36"/><ellipse cx="200" cy="105" rx="26" ry="70"/><ellipse cx="200" cy="105" rx="26" ry="70" transform="rotate(45 200 200)"/><ellipse cx="200" cy="105" rx="26" ry="70" transform="rotate(90 200 200)"/><ellipse cx="200" cy="105" rx="26" ry="70" transform="rotate(135 200 200)"/><ellipse cx="200" cy="105" rx="26" ry="70" transform="rotate(180 200 200)"/><ellipse cx="200" cy="105" rx="26" ry="70" transform="rotate(225 200 200)"/><ellipse cx="200" cy="105" rx="26" ry="70" transform="rotate(270 200 200)"/><ellipse cx="200" cy="105" rx="26" ry="70" transform="rotate(315 200 200)"/></g></svg>
-<h1>DharmaBot: Ramayanatun Shikvanara AI</h1>
+<h1><span class="nm">DharmaBot</span><span class="tag">Ramayanatun Shikvanara AI</span></h1>
 <p>Tuza dilemma sang. DharmaBot Ramayanatla yogya prasang ani shikvan sangel.</p>
 <div class="ask">
 <input id="q" type="text" placeholder="Tujha dilemma sang..." aria-label="Tuza dilemma">
